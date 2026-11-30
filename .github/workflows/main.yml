@@ -24,15 +24,14 @@ jobs:
           java-version: '25'
 
       - name: Install Gradle 9.9.2
-  run: |
-    curl --fail --location --retry 5 --output gradle.zip \
-      https://services.gradle.org/distributions/gradle-9.9.2-bin.zip
-    unzip -q gradle.zip
+        run: |
+          curl --fail --location --retry 5 --output gradle.zip \
+            https://services.gradle.org/distributions/gradle-9.9.2-bin.zip
+          unzip -q gradle.zip
 
       - name: Build JAR
-  working-directory: eternal-jesus-neoforge-26.1.2-personal_MGE/eternal-jesus-personal
-  run: ${{ github.workspace }}/gradle-9.9.2/bin/gradle build
-
+        working-directory: eternal-jesus-neoforge-26.1.2-personal_MGE/eternal-jesus-personal
+        run: ${{ github.workspace }}/gradle-9.9.2/bin/gradle build
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
