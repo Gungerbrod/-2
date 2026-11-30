@@ -26,7 +26,7 @@ jobs:
       - name: Install Gradle 9.1.1
         run: |
           curl --fail --location --retry 5 --output gradle.zip \
-            https://services.gradle.org/distributions/gradle-9.1.1-bin.zip
+            https://services.gradle.org/distributions/gradle-9.9.2-bin.zip
           unzip -q gradle.zip
 
       - name: Build JAR
